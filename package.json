@@ -7,15 +7,42 @@
     "app-recon": "bin/app-recon.mjs",
     "blitzhash-app-recon": "bin/app-recon.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/unit.test.mjs test/fixture.test.mjs",
     "demo": "node bin/app-recon.mjs demo"
   },
-  "keywords": ["security", "recon", "attack-surface", "vibe-coding", "lovable", "bolt", "replit", "cursor", "agent-skill", "launch-readiness"],
+  "keywords": [
+    "security",
+    "recon",
+    "attack-surface",
+    "vibe-coding",
+    "lovable",
+    "bolt",
+    "replit",
+    "cursor",
+    "agent-skill",
+    "launch-readiness"
+  ],
   "author": "BlitzHash",
   "license": "MIT",
   "homepage": "https://blitzhash.com",
-  "repository": { "type": "git", "url": "git+https://github.com/blitzhash360-web/blitzhash-app-recon.git" },
-  "bugs": { "url": "https://github.com/blitzhash360-web/blitzhash-app-recon/issues" }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blitzhash360-web/blitzhash-app-recon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blitzhash360-web/blitzhash-app-recon/issues"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "fixtures",
+    "action.yml",
+    "LICENSE",
+    "README.md"
+  ]
 }
