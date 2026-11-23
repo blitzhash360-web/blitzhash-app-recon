@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Demo app shows the expected exposures
+        run: |
+          node bin/app-recon.mjs demo --json > demo.json
+          node -e '
+            const r = require("./demo.json");
+            const s = new Set(r.findings.map(f => f.section));
+            for (const need of ["keys","services","endpoints","routes","storage","leftovers"]) if (!s.has(need)) { console.error("missing", need); process.exit(1); }
+            if (r.counts.high < 3) { console.error("expected high findings", r.counts); process.exit(1); }
+            console.log("demo ok", r.counts);
+          '
+      - name: Clean demo app has no high/medium (no false alarms)
+        run: node bin/app-recon.mjs demo clean --fail-on medium
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the clean demo app
+        run: |
+          PORT=8787 node fixtures/server.mjs clean &
+          sleep 1
+      - name: Run this repo's GitHub Action against it
+        uses: ./
+        with:
+          url: http://127.0.0.1:8787
+          fail-on: high

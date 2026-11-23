@@ -1,0 +1,33 @@
+name: BlitzHash App Recon
+description: Read-only map of what your live app shows a stranger. Fails the job on high (or medium) findings.
+branding:
+  icon: eye
+  color: blue
+inputs:
+  url:
+    description: Live URL of an app you own
+    required: true
+  fail-on:
+    description: "high | medium | none"
+    required: false
+    default: high
+  report:
+    description: Path for the Markdown report
+    required: false
+    default: app-recon-report.md
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - shell: bash
+      env:
+        RECON_URL: ${{ inputs.url }}
+        RECON_FAIL: ${{ inputs.fail-on }}
+        RECON_OUT: ${{ inputs.report }}
+      run: |
+        args=("$RECON_URL" --yes --no-color --out "$RECON_OUT")
+        if [ "$RECON_FAIL" != "none" ]; then args+=(--fail-on "$RECON_FAIL"); fi
+        node "$GITHUB_ACTION_PATH/bin/app-recon.mjs" "${args[@]}"
+        cat "$RECON_OUT" >> "$GITHUB_STEP_SUMMARY"
