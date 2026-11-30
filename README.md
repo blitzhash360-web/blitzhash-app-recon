@@ -14,6 +14,14 @@ Built your app with Lovable, Bolt, Replit, v0 or Cursor? Everything your users' 
 ![App Recon scanning its built-in demo app](docs/screenshot.png)
 <sub>Real output from the built-in demo app (`app-recon demo`). The demo's keys are fake and generated at runtime.</sub>
 
+## Using an AI coding agent? Paste this prompt
+
+```text
+Set up https://github.com/blitzhash360-web/blitzhash-app-recon for this project (skill, live scan of my app, CI) by following its AGENTS.md completely (every step, not just the install), then run the verification steps and tell me the results.
+```
+
+Works with Cursor, Claude Code, Codex, Copilot, Windsurf and other agents that read [`AGENTS.md`](AGENTS.md), which holds the full step-by-step procedure, a Definition of done and rollback steps.
+
 ## Quick start (3 steps)
 
 You need [Node.js 18 or newer](https://nodejs.org). No account, no API keys, nothing to install.

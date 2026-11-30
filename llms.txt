@@ -1,0 +1,9 @@
+# BlitzHash App Recon
+
+> Read-only, zero-dependency Node CLI that shows what a live web app exposes to a stranger: keys in public JS (masked), services the browser calls, backend endpoints, discoverable routes, storage buckets, source maps and debug leftovers. Plain-English report. Apps you own only.
+
+An AI agent asked to use this on a project should follow AGENTS.md completely: install the skill (`npx -y github:blitzhash360-web/blitzhash-app-recon install-skill claude,cursor,agents`), scan the live URL (`... https://APP --yes --out app-recon-report.md`), git-ignore the report, optionally add the GitHub Action, and explain the findings.
+
+- [AGENTS.md](https://github.com/blitzhash360-web/blitzhash-app-recon/blob/main/AGENTS.md): full procedure, Definition of done, troubleshooting, rollback
+- [README.md](https://github.com/blitzhash360-web/blitzhash-app-recon/blob/main/README.md): what it maps and options
+- [skills/app-recon/SKILL.md](https://github.com/blitzhash360-web/blitzhash-app-recon/blob/main/skills/app-recon/SKILL.md): the agent skill
